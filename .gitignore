@@ -10,4 +10,5 @@ venv/
 *.csv
 build/
 *.egg-info/
-.claude/
+.claude/*
+!.claude/skills/
