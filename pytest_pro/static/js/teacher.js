@@ -57,6 +57,9 @@
       $('practice-url').textContent = info.url + '/pratik';
       $('qr').src = '/api/qr.svg';
       buildSettingsForm(info);
+      $('btn-shutdown').classList.toggle('hidden', !info.desktop);
+      $('teacher-key').textContent = '••••••';
+      $('btn-show-key').textContent = 'Göster';
       applySettings(info.settings);
       try { const saved = sessionStorage.getItem(SESSION_KEY); current = saved ? Number(saved) : null; } catch (e) { current = null; }
       showLevel();
@@ -406,8 +409,38 @@
     if (document.hidden) stopPolling(); else startPolling();
   });
 
-  try {
-    const saved = sessionStorage.getItem(KEY);
-    if (saved) { pw = saved; login(); }
-  } catch (e) { /* yok say */ }
+  // Şifre gizli tutulur (panel tahtaya yansıtılabilir); istenince gösterilir.
+  $('btn-show-key').addEventListener('click', () => {
+    const shown = $('teacher-key').textContent !== '••••••';
+    $('teacher-key').textContent = shown ? '••••••' : pw;
+    $('btn-show-key').textContent = shown ? 'Göster' : 'Gizle';
+  });
+
+  // Masaüstü modu: sunucuyu panelden kapat (terminal penceresi yok).
+  $('btn-shutdown').addEventListener('click', async () => {
+    if (!confirm('Sunucu kapatılsın mı? Sınavdaki öğrenciler cevap gönderemez.')) return;
+    try {
+      await api('/api/kapat', { method: 'POST' });
+    } catch (e) {
+      if (e.message !== 'Şifre hatalı') alert('Sunucu kapatılamadı: ' + e.message);
+      return;
+    }
+    stopPolling();
+    try { sessionStorage.removeItem(KEY); } catch (e) { /* yok say */ }
+    ['panel', 'top-tools', 'login-stage'].forEach((id) => $(id).classList.add('hidden'));
+    $('stopped-stage').classList.remove('hidden');
+  });
+
+  // "PyTest Pro" başlatıcısı şifreyi adres parçasında (#sifre=...) verir; okunur ve adresten silinir.
+  const fromLauncher = /^#sifre=(.+)$/.exec(location.hash);
+  if (fromLauncher) {
+    history.replaceState(null, '', location.pathname + location.search);
+    pw = decodeURIComponent(fromLauncher[1]);
+    login();
+  } else {
+    try {
+      const saved = sessionStorage.getItem(KEY);
+      if (saved) { pw = saved; login(); }
+    } catch (e) { /* yok say */ }
+  }
 })();

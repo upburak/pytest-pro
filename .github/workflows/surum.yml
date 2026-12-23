@@ -1,0 +1,105 @@
+name: Sürüm (Windows ve Mac uygulaması)
+
+# Actions sekmesinden "Run workflow" ile elle başlatılır.
+# Testler geçerse Windows .exe ve Mac .dmg derlenir, her biri açılıp denenir,
+# "yayinla" seçiliyse pytest_pro/__init__.py içindeki sürüm numarasıyla Release oluşturulur.
+on:
+  workflow_dispatch:
+    inputs:
+      yayinla:
+        description: "Release oluşturulsun mu? (işaretsiz: yalnızca derle ve dene)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+
+  derle:
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, ad: Windows }
+          - { os: macos-latest, ad: Mac-Apple-Silicon }
+          - { os: macos-15-intel, ad: Mac-Intel }
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt pyinstaller
+      - name: Sürüm numarasını oku (dosya adına eklenir)
+        run: echo "SURUM=$(python -c 'import re;print(re.search(r"__version__ = \"(.+?)\"", open("pytest_pro/__init__.py").read())[1])')" >> "$GITHUB_ENV"
+
+      - name: Windows .exe derle
+        if: runner.os == 'Windows'
+        # PYTHONPATH: --collect-all paketi (şablonlar, sorular) bulabilsin.
+        run: |
+          PYTHONPATH=. pyinstaller --noconfirm --onefile --windowed --name "PyTest Pro" --collect-all pytest_pro uygulama.py
+          echo "UYGULAMA=dist/PyTest Pro.exe" >> "$GITHUB_ENV"
+          echo "DOSYA=dist/PyTest-Pro-${{ env.SURUM }}-${{ matrix.ad }}.exe" >> "$GITHUB_ENV"
+
+      - name: Mac uygulaması derle
+        if: runner.os == 'macOS'
+        run: |
+          PYTHONPATH=. pyinstaller --noconfirm --onedir --windowed --name "PyTest Pro" --osx-bundle-identifier com.pytestpro.app --collect-all pytest_pro uygulama.py
+          echo "UYGULAMA=dist/PyTest Pro.app/Contents/MacOS/PyTest Pro" >> "$GITHUB_ENV"
+          echo "DOSYA=dist/PyTest-Pro-${{ env.SURUM }}-${{ matrix.ad }}.dmg" >> "$GITHUB_ENV"
+
+      - name: Duman testi (uygulama açılıyor, sayfalar geliyor, panelden kapanıyor)
+        run: bash .github/duman-testi.sh "$UYGULAMA"
+
+      - name: Dağıtım dosyasını hazırla
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            cp "dist/PyTest Pro.exe" "$DOSYA"
+          else
+            mkdir dmg && cp -R "dist/PyTest Pro.app" dmg/ && ln -s /Applications dmg/Applications
+            hdiutil create -volname "PyTest Pro" -srcfolder dmg -ov -format UDZO "$DOSYA"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.ad }}
+          path: ${{ env.DOSYA }}
+          if-no-files-found: error
+
+  yayinla:
+    needs: derle
+    if: inputs.yayinla
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sürüm numarasını oku
+        run: echo "SURUM=$(python3 -c 'import re;print(re.search(r"__version__ = \"(.+?)\"", open("pytest_pro/__init__.py").read())[1])')" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with:
+          path: dosyalar
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.SURUM }}
+          name: PyTest Pro ${{ env.SURUM }}
+          target_commitish: ${{ github.sha }}
+          files: dosyalar/*
+          generate_release_notes: true

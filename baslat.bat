@@ -21,15 +21,7 @@ echo Gerekli paketler denetleniyor...
 ".venv\Scripts\python.exe" -m pip install --disable-pip-version-check -q -r requirements.txt
 if errorlevel 1 goto paket_hatasi
 
-set "PORT=%PYTEST_PORT%"
-if not defined PORT set "PORT=5000"
-rem Sunucu açılınca öğretmen paneli tarayıcıda açılır.
-start "" /b powershell -NoProfile -WindowStyle Hidden -Command "Start-Sleep -Seconds 3; Start-Process 'http://localhost:%PORT%/ogretmen'"
-
-".venv\Scripts\python.exe" server.py
-echo.
-echo Sunucu durdu.
-pause
+start "" ".venv\Scripts\pythonw.exe" uygulama.py
 exit /b 0
 
 :python_yok

@@ -11,3 +11,7 @@ venv/
 build/
 *.egg-info/
 .claude/
+.ogretmen-sifresi
+pytest-pro.log
+dist/
+*.spec

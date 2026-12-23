@@ -23,10 +23,4 @@ if ! .venv/bin/python -m pip install --disable-pip-version-check -q -r requireme
   bekle; exit 1
 fi
 
-PORT="${PYTEST_PORT:-5000}"
-# Sunucu açılınca öğretmen paneli tarayıcıda açılır.
-(sleep 3; open "http://localhost:$PORT/ogretmen" >/dev/null 2>&1) &
-
-.venv/bin/python server.py
-echo "Sunucu durdu."
-bekle
+.venv/bin/python uygulama.py </dev/null >>pytest-pro.log 2>&1 &

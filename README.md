@@ -31,7 +31,16 @@ Python 3.9 veya üstü gerekir ([python.org/downloads](https://www.python.org/do
 
 İlk açılışta proje klasöründe ayrı bir Python ortamı (`.venv`) kurulur ve paketler indirilir (internet gerekir);
 sonraki açılışlar internetsiz çalışır. Sunucu açılınca öğretmen paneli tarayıcıda kendiliğinden açılır.
-Sunucuyu kapatmak için açılan pencerede **Ctrl+C**'ye basın ya da pencereyi kapatın.
+Masaüstü modunda giriş otomatiktir. Şifre ilk açılışta oluşturulur ve veri klasöründe
+`.ogretmen-sifresi` dosyasına kaydedilir. Panelde **Göster** ile okuyabilirsiniz.
+Pencereyi kapatsanız da sunucu çalışır. Paneli tekrar açmak için başlatıcıya çift tıklayın.
+Sunucuyu durdurmak için **Sunucuyu kapat** düğmesini kullanın.
+
+Kaynak koddan `python uygulama.py` ile de masaüstü modunu açabilirsiniz.
+Veri klasörü kaynak kodda proje klasörü, paketli Windows uygulamasında
+`%APPDATA%\PyTest Pro`, Mac'te `~/Library/Application Support/PyTest Pro` olur.
+`PYTEST_VERI_KLASORU` ile farklı bir klasör seçebilirsiniz. PGA ile aynı anda
+çalıştırmak için uygulamalardan birinde `PYTEST_PORT` değerini örneğin 5001 yapın.
 
 ### Komut satırından
 
