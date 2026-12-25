@@ -105,7 +105,7 @@ def input_type():
           "input() metin döndürdüğü için sayı gibi kullanmadan önce dönüştürmek gerekir."),
          ("<code>input(\"Adınız: \")</code> komutu parantez içindeki metni ekrana yazar ve kullanıcının "
           "girişini bekler.",
-          "Parantez içindeki metin kullanıcıya gösterilen bir istem (soru) metnidir."),
+          "Parantez içindeki metin ekrana yazılır; program kullanıcı Enter'a basana kadar bekler."),
          ("Kullanıcı tam sayı yazarsa <code>yas = int(input())</code> satırından sonra yas değişkeni int "
           "tipindedir.",
           "int() metni tam sayıya çevirir; sonuç değişkene int olarak atanır."),

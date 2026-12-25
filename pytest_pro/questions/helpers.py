@@ -131,7 +131,8 @@ def output_question(code, answer, solution, wrongs=None, text=None, stdin=None, 
 def tf_question(statements_true, statements_false, solution, code=None, hint=None):
     """Doğru/yanlış sorusu: verilen ifadelerden rastgele biri seçilir.
     İfadeler düz metin ya da (metin, açıklama) çifti olabilir. Açıklama, öğrencinin YANLIŞ seçeneği
-    işaretlemesi durumunda neden yanıldığını anlatır."""
+    işaretlemesi durumunda neden yanıldığını anlatır ve çözüm olarak da gösterilir; solution yalnızca
+    açıklaması olmayan ifadeler içindir (genel açıklama, seçilen ifadeyle ilgisiz kalabiliyor)."""
     is_true = random.random() < 0.5
     chosen = random.choice(statements_true if is_true else statements_false)
     text, why = chosen if isinstance(chosen, tuple) else (chosen, None)
@@ -141,7 +142,7 @@ def tf_question(statements_true, statements_false, solution, code=None, hint=Non
         "text": text,
         "code": code,
         "answer": answer,
-        "solution": solution,
+        "solution": why or solution,
         "whys": {("False" if is_true else "True"): why} if why else {},
     }
     if hint is not None:

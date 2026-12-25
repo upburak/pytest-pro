@@ -293,7 +293,7 @@
         ${q.code ? `<pre class="snippet">${'<code class="codeview">' + P.highlight(q.code) + '</code>'}</pre>` : ''}
         <div class="sol-meta">
           <div><b>Senin cevabın:</b> <span class="ans ${q.correct ? 'green-t' : 'red-t'}">${esc(q.user_answer ? fmtAnswer(q.type, q.user_answer) : 'Boş bırakıldı')}</span></div>
-          ${!q.correct && q.why ? P.whyNote(q.why) : ''}
+          ${!q.correct && q.why && q.why !== q.solution ? P.whyNote(q.why) : ''}
           ${!q.correct ? `<div><b>Doğru cevap:</b> <span class="ans green-t">${esc(fmtAnswer(q.type, q.answer))}</span></div>` : ''}
           ${q.note ? `<div class="muted">${q.note}</div>` : ''}
           <div class="exp"><b>Açıklama:</b> ${q.solution}</div>

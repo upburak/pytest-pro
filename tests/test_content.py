@@ -194,3 +194,10 @@ def test_texts_use_code_notation(gen):
             for pattern, why in _MATH_NOTATION:
                 m = pattern.search(plain)
                 assert not m, f"{why}: {m.group(0)!r} … {plain[max(0, m.start() - 40):m.end() + 40]!r}"
+
+
+def test_tf_solution_explains_the_chosen_statement():
+    from pytest_pro.questions.helpers import tf_question
+    q = tf_question([("d", "ifadenin nedeni")], [("y", "ifadenin nedeni")], "genel")
+    assert q["solution"] == "ifadenin nedeni"
+    assert tf_question(["d"], ["y"], "genel")["solution"] == "genel"

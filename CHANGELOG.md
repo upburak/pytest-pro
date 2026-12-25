@@ -1,5 +1,10 @@
 # Sürüm Notları
 
+## Yayımlanmamış
+
+- Doğru/yanlış sorularında çözüm, seçilen ifadenin kendi açıklamasıdır. Önceden 7 şablonda bütün ifadelere aynı
+  genel açıklama gösteriliyordu (ör. "input() kullanıcıyı beklemez" ifadesinin altında veri tipi anlatılıyordu).
+
 ## 3.3.1
 
 ### Kod yazımına uygun gösterim

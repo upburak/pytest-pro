@@ -202,7 +202,7 @@
     } else {
       fb.innerHTML = `
         <div class="sol-head"><span class="verdict">Yanlış</span></div>
-        ${d.why ? P.whyNote(d.why) : ''}
+        ${d.why && d.why !== d.solution ? P.whyNote(d.why) : ''}
         <div class="sol-meta">
           <div><b>Doğru cevap:</b> <span class="ans green-t">${esc(fmtAnswer(d.type, d.answer))}</span></div>
           ${d.note && d.note !== d.why ? `<div class="muted">${d.note}</div>` : ''}
