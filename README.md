@@ -20,6 +20,22 @@ temel giriş/çıkıştan nesne yönelimli programlamaya kadar. Ayrıntılı lis
 
 ## Kurulum ve çalıştırma
 
+### Hazır uygulama (Python gerekmez)
+
+[Son sürüm sayfasından](https://github.com/upburak/pytest-pro/releases/latest) bilgisayarınıza uygun dosyayı indirin:
+
+| Bilgisayar | Dosya |
+|---|---|
+| Windows | `PyTest-Pro-…-Windows.exe` |
+| Mac (M1 ve sonrası) | `PyTest-Pro-…-Mac-Apple-Silicon.dmg` |
+| Mac (Intel) | `PyTest-Pro-…-Mac-Intel.dmg` |
+
+- **Windows:** Dosyaya çift tıklayın. Uygulama imzalı olmadığı için mavi uyarı çıkarsa **Ek bilgi → Yine de çalıştır**.
+- **Mac:** `.dmg` dosyasını açıp PyTest Pro'yu Uygulamalar'a sürükleyin. İlk açılış engellenirse **Sistem Ayarları →
+  Gizlilik ve Güvenlik** bölümünden **Yine de Aç**'ı seçin.
+
+### Kaynak koddan
+
 Python 3.9 veya üstü gerekir ([python.org/downloads](https://www.python.org/downloads/); Windows'ta kurulumda
 **Add python.exe to PATH** kutusunu işaretleyin).
 

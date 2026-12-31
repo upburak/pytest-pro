@@ -1,7 +1,19 @@
 # Sürüm Notları
 
-## Yayımlanmamış
+## 3.4.0
 
+### Kurulum gerektirmeyen uygulama
+- Windows için `.exe`, Mac için `.dmg` (Apple Silicon ve Intel). Öğretmenin bilgisayarında Python gerekmez; öğrenciler
+  eskisi gibi yalnızca tarayıcı kullanır.
+- Terminal penceresi yok: sunucu arka planda başlar, öğretmen paneli kendiliğinden ve girişi yapılmış olarak açılır.
+- Şifre ilk açılışta oluşturulur ve sonraki açılışlarda aynı kalır; panelde "Göster" ile görülür.
+- Sunucu panelden "Sunucuyu kapat" ile kapatılır. Pencereyi kapatmak sınavı durdurmaz; uygulamaya yeniden çift
+  tıklamak paneli geri getirir.
+- `baslat.bat` ve `baslat.command` da aynı biçimde, terminal penceresi olmadan çalışır.
+- Uygulama kayıtlarını kullanıcının uygulama verisi klasöründe tutar (Windows: `%APPDATA%\PyTest Pro`). Proje
+  klasöründeki eski sınavlar kendiliğinden taşınmaz: ilk açılıştan önce `results.db` dosyasını bu klasöre kopyalayın.
+
+### Düzeltmeler
 - Doğru/yanlış sorularında çözüm, seçilen ifadenin kendi açıklamasıdır. Önceden 7 şablonda bütün ifadelere aynı
   genel açıklama gösteriliyordu (ör. "input() kullanıcıyı beklemez" ifadesinin altında veri tipi anlatılıyordu).
 

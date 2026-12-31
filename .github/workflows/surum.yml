@@ -96,10 +96,14 @@ jobs:
         with:
           path: dosyalar
           merge-multiple: true
+      - name: Açıklamayı CHANGELOG'daki sürüm bölümünden al
+        run: |
+          awk -v s="## $SURUM" '$0==s{y=1;next} /^## /{y=0} y' CHANGELOG.md > notlar.md
+          grep -q . notlar.md
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ env.SURUM }}
           name: PyTest Pro ${{ env.SURUM }}
           target_commitish: ${{ github.sha }}
           files: dosyalar/*
-          generate_release_notes: true
+          body_path: notlar.md

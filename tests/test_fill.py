@@ -207,6 +207,7 @@ def test_fmt_answer_for_fill():
         "console.log(JSON.stringify([f('fill',[['range'],['1'],['6','7']]),f('fill','[\"range\",\"\",\"6\"]'),"
         "f('fill','bozuk'),f('tf','True'),f('short','5')]));"
     )
-    out = json.loads(subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout)
+    out = json.loads(subprocess.run(["node", "-e", script], capture_output=True, encoding="utf-8",
+                                    check=True).stdout)
     sp = " "
     assert out == [f"1) range{sp}2) 1{sp}3) 6", f"1) range{sp}2) (boş){sp}3) 6", "bozuk", "Doğru (True)", "5"]
