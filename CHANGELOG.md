@@ -16,6 +16,7 @@
 ### Düzeltmeler
 - Doğru/yanlış sorularında çözüm, seçilen ifadenin kendi açıklamasıdır. Önceden 7 şablonda bütün ifadelere aynı
   genel açıklama gösteriliyordu (ör. "input() kullanıcıyı beklemez" ifadesinin altında veri tipi anlatılıyordu).
+- Mac'te panelden kapatırken oluşan çökme giderildi.
 
 ## 3.3.1
 

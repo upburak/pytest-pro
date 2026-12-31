@@ -395,7 +395,10 @@ def test_practice_flow(client, app):
 
     wrong = client.post("/api/practice/check", json={"token": r["token"], "answer": "yanlış cevap"}).get_json()
     assert wrong["correct"] is False and wrong["answer"] == secret["answer"] and wrong["solution"]
-    right = client.post("/api/practice/check", json={"token": r["token"], "answer": secret["answer"]}).get_json()
+    answer = secret["answer"]
+    if secret["type"] == "fill":  # boşluk doldurmada kabul edilen cevap listeleri saklanır, tarayıcı JSON gönderir
+        answer = json.dumps([alts[0] for alts in answer])
+    right = client.post("/api/practice/check", json={"token": r["token"], "answer": answer}).get_json()
     assert right["correct"] is True
 
     assert client.post("/api/practice/next", json={"unit": "yok"}).status_code == 404

@@ -1,6 +1,10 @@
 """Terminalsiz masaüstü modu: kalıcı şifre, çalışan sunucuyu tanıma ve panelden kapatma."""
 import os
 import socket
+import time
+
+import pytest
+import waitress
 
 from pytest_pro import desktop
 
@@ -55,3 +59,38 @@ def test_data_dir_is_project_folder_from_source_and_user_folder_when_packaged(tm
     assert d.startswith(str(tmp_path)) and os.path.isdir(d)  # paket klasörü (geçici) kullanılmaz
     monkeypatch.setenv("PYTEST_VERI_KLASORU", str(tmp_path / "ozel"))
     assert app_mod.data_dir() == str(tmp_path / "ozel")
+
+
+@pytest.mark.parametrize("asked_to_close", [True, False])
+def test_socket_error_is_ignored_only_while_closing(monkeypatch, tmp_path, asked_to_close):
+    """Mac'te panelden kapatınca select() "Bad file descriptor" verir; bu çökme sayılmaz, diğer hatalar gizlenmez."""
+    apps = []
+
+    class Server:
+        closed = False
+
+        def close(self):
+            self.closed = True
+
+        def run(self):
+            if asked_to_close:
+                apps[0].extensions["pytest_kapat"]()
+                deadline = time.monotonic() + 5
+                while not self.closed and time.monotonic() < deadline:
+                    time.sleep(0.01)
+            raise OSError(9, "Bad file descriptor")
+
+    def create_server(app, **kw):
+        apps.append(app)
+        return Server()
+
+    monkeypatch.setattr(waitress, "create_server", create_server)
+    monkeypatch.setattr(desktop, "port_state", lambda port: "free")
+    monkeypatch.setattr(desktop, "_open_when_ready", lambda port, key: None)
+    monkeypatch.setenv("PYTEST_SIFRE", "123456")
+    monkeypatch.setenv("PYTEST_DB", str(tmp_path / "t.db"))
+    if asked_to_close:
+        assert desktop.run() == 0
+    else:
+        with pytest.raises(OSError):
+            desktop.run()

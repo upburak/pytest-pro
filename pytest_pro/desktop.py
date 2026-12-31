@@ -123,9 +123,19 @@ def run():
         message(f"Sunucu başlatılamadı: {exc}", error=True)
         return 1
     # Panelden "Sunucuyu kapat": yanıt gittikten sonra sunucu kapanır, süreç sona erer.
-    app.extensions["pytest_kapat"] = lambda: threading.Timer(0.5, server.close).start()
+    closing = threading.Event()
+
+    def stop():
+        closing.set()
+        server.close()
+
+    app.extensions["pytest_kapat"] = lambda: threading.Timer(0.5, stop).start()
     print(f"PyTest Pro açıldı: öğrenci adresi http://{get_local_ip()}:{port}", flush=True)
     threading.Thread(target=_open_when_ready, args=(port, key), daemon=True).start()
-    server.run()
+    try:
+        server.run()
+    except OSError:  # Mac: soket başka iş parçacığından kapanınca bekleyen select() "Bad file descriptor" verir
+        if not closing.is_set():
+            raise
     print("PyTest Pro kapandı.", flush=True)
     return 0

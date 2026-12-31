@@ -21,6 +21,7 @@ curl -sf -H "X-Ogretmen-Sifre: $PYTEST_SIFRE" "$URL/api/info" | grep -q '"deskto
 curl -sf -X POST -H "X-Ogretmen-Sifre: $PYTEST_SIFRE" "$URL/api/kapat" >/dev/null || hata "kapatma isteği reddedildi"
 for _ in $(seq 20); do kill -0 "$PID" 2>/dev/null || break; sleep 1; done
 kill -0 "$PID" 2>/dev/null && hata "uygulama kapanmadı"
+wait "$PID" || hata "uygulama hatayla kapandı"
 test -f "$PYTEST_VERI_KLASORU/results.db" || hata "veritabanı veri klasöründe değil"
 test -f "$PYTEST_VERI_KLASORU/pytest-pro.log" || hata "kayıt dosyası yok"
 echo "Duman testi geçti."
